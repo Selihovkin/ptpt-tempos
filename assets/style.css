@@ -240,3 +240,20 @@ details.more { border-top: 1px dashed var(--line-strong); padding-top: 10px; }
 details.more summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--t); width: fit-content; }
 details.more[open] summary { margin-bottom: 10px; }
 details.more > .aside { margin-top: 8px; }
+
+/* ---------- ссылка «← Главная» над заголовком ---------- */
+.back-home { display: inline-block; margin-bottom: 10px; font-size: 0.9rem; color: var(--muted); text-decoration: none; }
+.back-home:hover { color: var(--ink); }
+
+/* ---------- главная-хаб: белый лист со списком тем ---------- */
+.hub { max-width: 40rem; margin: 0 auto; padding-block: 56px 64px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.hub h1 { font-family: var(--f-display); font-size: clamp(2rem, 5vw, 2.6rem); }
+.hub .lead { margin: 10px 0 0; max-width: none; }
+.hub-list { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.hub-list li { border-bottom: 1px solid var(--line); }
+.hub-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 18px 4px; text-decoration: none; color: var(--ink); }
+.hub-item:hover .hub-k { text-decoration: underline; text-underline-offset: 4px; }
+.hub-k { font-family: var(--f-display); font-size: 1.3rem; font-weight: 600; }
+.hub-d { grid-column: 1; color: var(--muted); font-size: 0.95rem; }
+.hub-mark { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 5px; align-items: center; color: var(--muted); font-size: 1.1rem; }
+.hub-mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--t); }

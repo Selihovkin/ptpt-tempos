@@ -1,17 +1,18 @@
-# Времена португальского глагола (PT-PT)
+# Caderno: наглядные конспекты PT-PT
 
-Наглядные конспекты шести времён европейского португальского для русскоязычных:
-Pretérito Perfeito Simples, Pretérito Imperfeito, Pretérito Perfeito Composto,
-Presente do Indicativo, Presente Contínuo и Futuro Próximo.
+Наглядные конспекты европейского португальского для русскоязычных:
+шесть времён глагола (Pretérito Perfeito Simples, Pretérito Imperfeito, Pretérito Perfeito Composto,
+Presente do Indicativo, Presente Contínuo, Futuro Próximo) и то, как меняется род.
 
 Сайт: https://selihovkin.github.io/ptpt-tempos/
 
 ## Как устроено
 
 ```
-index.html          главная: все времена на одной шкале
-pps/ pi/ ppc/       листы-конспекты, по папке на время
-presente/ continuo/ futuro-proximo/
+index.html          главная: список тем
+tempos/             все времена на одной шкале и листы-конспекты, по папке на время
+genero/             как меняется род
+pps/ pi/ … (в корне) переадресация со старых адресов на tempos/
 assets/style.css    все стили
 404.html            страница «не найдено»
 ```
@@ -19,6 +20,6 @@ assets/style.css    все стили
 Это обычные HTML-страницы, собирать ничего не нужно. При каждом изменении в ветке `main`
 сайт публикуется заново (`.github/workflows/deploy.yml`), ход публикации виден на вкладке **Actions**.
 
-У каждой страницы есть переключатель «Кратко / Подробно». Выбор запоминается в браузере читателя.
+У страниц времён есть переключатель «Кратко / Подробно». Выбор запоминается в браузере читателя.
 
 Пока только светлая тема; тёмную добавим позже.

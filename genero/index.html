@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как меняется род ♂ ♀ · Caderno</title>
+<meta name="claude:search" content="Конспект по португальскому языку о том, как меняется род. Таблица с примерами gato и gata показывает, какие части речи подстраиваются под род (артикль, прилагательное, местоимение, некоторые числительные), а какие нет. Белый лист со значками ✅ и ⛔ и блоком о словах-унисекс.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Как меняется род» ----------
+   Без акцентного цвета, фон белый: не раскрашиваем фон без нужды.
+   Жирным — только то, что поменялось. Подчёркнуто — окончание существительного. */
+.c-gen { --t: var(--ink); --t-soft: var(--band); --yes: #2A7A2E; --no: #A8323F; }
+.top.c-gen { max-width: 50rem; border-bottom-color: var(--line-strong); }
+.c-gen .sheet { max-width: 50rem; grid-template-columns: minmax(0, 1fr); }
+.c-gen .box-title { color: var(--ink); }
+.c-gen b { font-weight: 700; color: var(--ink); }
+.c-gen u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+.c-gen .pt { font-weight: 400; }
+
+/* живые / неодушевлённые */
+.nouns { display: grid; gap: 12px; }
+@media (min-width: 620px) { .nouns { grid-template-columns: 1fr 1fr; } }
+.noun-col { display: grid; gap: 10px; align-content: start; padding: 14px 16px; border-radius: 8px; border: 1px solid var(--line); }
+.noun-k { font-weight: 700; font-size: 1.05rem; }
+.noun-who { font-size: 0.92rem; }
+.noun-ex { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.noun-ex li { display: grid; }
+
+.rule { display: grid; gap: 8px; }
+
+/* главная таблица */
+.cap { display: grid; gap: 2px; }
+.cap-v { font-size: 1.05rem; }
+.legend { font-size: 0.85rem; color: var(--muted); }
+.legend b { color: var(--muted); }
+.parts { border-collapse: separate; border-spacing: 0 6px; width: 100%; margin-top: -6px; }
+.parts thead th { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); text-align: left; padding: 0 12px 2px; }
+.parts td { vertical-align: top; padding: 10px 12px; border-block: 1px solid var(--line); }
+.parts td:last-child { border-right: 1px solid var(--line); }
+.parts td:first-child { border-radius: 8px 0 0 8px; border-left: 4px solid var(--no); }
+.parts tr.yes td:first-child { border-left-color: var(--yes); }
+.parts td:last-child { border-radius: 0 8px 8px 0; }
+.parts .ex { width: 1%; white-space: nowrap; padding-right: 20px; } /* столбец по ширине примера: пояснение стоит рядом */
+.parts .ex p { display: block; }
+.parts .ex .ru { display: block; margin-top: 4px; font-size: 0.82rem; font-style: italic; }
+.parts .ic { width: 1%; padding-inline: 4px; font-size: 1.15rem; line-height: 1.3; text-align: center; }
+.parts .what-in { display: grid; gap: 4px; }
+.parts .what-k { font-weight: 700; }
+.parts .what .ru { font-size: 0.88rem; }
+@media (max-width: 560px) {
+  /* на телефоне строка таблицы становится карточкой: пример сверху, значок и пояснение снизу */
+  .parts, .parts tbody { display: block; margin: 0; }
+  .parts thead { display: none; }
+  .parts tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; margin-bottom: 8px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); border-left: 4px solid var(--no); }
+  .parts tr.yes { border-left-color: var(--yes); }
+  .parts td, .parts td:last-child { padding: 0; border: 0; border-radius: 0; width: auto; }
+  .parts td:first-child { border: 0; }
+  .parts .ex { grid-column: 1 / -1; width: auto; white-space: normal; }
+  .parts .ic { font-size: 1rem; }
+  .parts .what .ru { font-size: 0.85rem; }
+}
+
+/* унисекс: пример на виду, список тихий */
+.uni-ex { display: grid; gap: 2px; padding-left: 14px; border-left: 3px solid var(--line-strong); }
+.uni-ex .ru { font-size: 0.88rem; }
+.uni-stop { font-weight: 700; font-style: italic; }
+.uni { margin: 0; padding: 12px 14px; list-style: none; border-radius: 8px; background: var(--band); color: var(--muted); font-style: italic; font-size: 0.92rem; display: grid; gap: 2px; }
+</style>
+</head>
+<body>
+<header class="top tense-page c-gen">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <h1>Как меняется род ♂ ♀ и окончание</h1>
+      <p class="tp-lead">Части речи: кто подстраивается под род, а кто нет</p>
+    </div>
+  </div>
+</header>
+<div class="c-gen">
+<main class="sheet">
+
+  <section class="box">
+    <h2 class="box-title">Существительные</h2>
+    <div class="nouns">
+      <div class="noun-col">
+        <p class="noun-k">Живые</p>
+        <p class="noun-who">Рассказчик сам решает, какой род ♂ ♀</p>
+        <ul class="noun-ex">
+          <li><span class="pt">gat<b>o</b> pret<b>o</b></span><span class="ru">чёрный кот: я его «назвал» ♂</span></li>
+          <li><span class="pt">gat<b>a</b> pret<b>a</b></span><span class="ru">чёрная кошка: я её «назвал» ♀</span></li>
+        </ul>
+      </div>
+      <div class="noun-col">
+        <p class="noun-k">Неодушевлённые</p>
+        <p class="noun-who">Род у слова уже есть, автоматически ♂ или ♀</p>
+        <ul class="noun-ex">
+          <li><span class="pt"><b>a</b> famíli<b>a</b></span><span class="ru">семья: всегда ♀</span></li>
+          <li><span class="pt"><b>o</b> livr<b>o</b></span><span class="ru">книга: всегда ♂</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule">
+      <p><b>Слова, которые описывают существительное, подстраиваются под его род.</b></p>
+      <p>То есть меняют окончание только те слова, которые отвечают на вопросы о самом предмете: какой он (прилагательное), чей он (местоимение), который по счёту (числительное) или насколько он конкретный (артикль).</p>
+      <p>Остальные не подстраиваются и окончания не меняют. Например, глагол.</p>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Что меняется, а что нет</h2>
+    <div class="cap">
+      <p class="cap-v">Существительное: gat<u>o</u> (кот) / gat<u>a</u> (кошка)</p>
+      <p class="legend">Подчёркнуто окончание существительного. <b>Жирным</b> — то, что под него подстроилось.</p>
+    </div>
+    <table class="parts">
+      <thead><tr><th>Пример</th><th></th><th>Часть речи</th></tr></thead>
+      <tbody>
+        <tr class="yes">
+          <td class="ex"><p><b>O</b> gat<u>o</u></p><p><b>A</b> gat<u>a</u></p></td>
+          <td class="ic">✅</td>
+          <td class="what"><div class="what-in"><span class="what-k">Артикли</span></div></td>
+        </tr>
+        <tr class="yes">
+          <td class="ex"><p>O gat<u>o</u> pret<b>o</b></p><p>A gat<u>a</u> pret<b>a</b></p></td>
+          <td class="ic">✅</td>
+          <td class="what"><div class="what-in"><span class="what-k">Прилагательные</span></div></td>
+        </tr>
+        <tr class="yes">
+          <td class="ex"><p>O me<b>u</b> gat<u>o</u></p><p>A minh<b>a</b> gat<u>a</u></p></td>
+          <td class="ic">✅</td>
+          <td class="what"><div class="what-in"><span class="what-k">Местоимения</span></div></td>
+        </tr>
+        <tr>
+          <td class="ex"><p>O gat<u>o</u> corre</p><p>A gat<u>a</u> corre</p></td>
+          <td class="ic">⛔</td>
+          <td class="what"><div class="what-in"><span class="what-k">Глаголы</span></div></td>
+        </tr>
+        <tr>
+          <td class="ex"><p>O gat<u>o</u> corre rápido</p><p>A gat<u>a</u> corre rápido</p></td>
+          <td class="ic">⛔</td>
+          <td class="what"><div class="what-in"><span class="what-k">Наречия («как?»)</span><span class="ru">Описывают свойство глагола, а у него нет рода. Поэтому кошка тоже бежит <i>rápido</i>, а не <i>rápida</i>.</span></div></td>
+        </tr>
+        <tr>
+          <td class="ex"><p>Comida de gat<u>o</u></p><p>Comida de gat<u>a</u></p><span class="ru">Корм для котов / кошек</span></td>
+          <td class="ic">⛔</td>
+          <td class="what"><div class="what-in"><span class="what-k">Предлоги</span><span class="ru">Не имеют рода (если не сливаются с артиклем).</span></div></td>
+        </tr>
+        <tr class="yes">
+          <td class="ex"><p>A comida d<b>o</b> gat<u>o</u></p><p>A comida d<b>a</b> gat<u>a</u></p><span class="ru">Корм для конкретного кота / кошки</span></td>
+          <td class="ic">✅</td>
+          <td class="what"><div class="what-in"><span class="what-k">Предлоги, слитые с артиклем</span><span class="ru">de + o = do, de + a = da. Артикль меняется в зависимости от рода, а вместе с ним и предлог.</span></div></td>
+        </tr>
+        <tr>
+          <td class="ex"><p>três gat<u>os</u></p><p>três gat<u>as</u></p></td>
+          <td class="ic">⛔</td>
+          <td class="what"><div class="what-in"><span class="what-k">Числительные</span><span class="ru">Почти все не имеют рода: от 3 до 199, <i>mil</i> и почти все остальные.</span></div></td>
+        </tr>
+        <tr class="yes">
+          <td class="ex"><p><b>um</b> gat<u>o</u> / <b>uma</b> gat<u>a</u></p><p><b>dois</b> gat<u>os</u> / <b>duas</b> gat<u>as</u></p><p>duzent<b>os</b> gat<u>os</u></p><p>duzent<b>as</b> gat<u>as</u></p></td>
+          <td class="ic">✅</td>
+          <td class="what"><div class="what-in"><span class="what-k">Один, два и сотни с 200 до 900</span><span class="ru">И внутри больших чисел тоже: <i>vinte e uma gatas</i>.</span></div></td>
+        </tr>
+        <tr class="yes">
+          <td class="ex"><p>o primeir<b>o</b> gat<u>o</u></p><p>a primeir<b>a</b> gat<u>a</u></p><span class="ru">Первый кот / первая кошка</span></td>
+          <td class="ic">✅</td>
+          <td class="what"><div class="what-in"><span class="what-k">Порядковые числительные</span></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Слова-унисекс</h2>
+    <p>Есть слова-унисекс: у них одно окончание для обоих родов. Например:</p>
+    <div class="uni-ex">
+      <p class="pt"><b>o</b> gat<u>o</u> feliz · <b>a</b> gat<u>a</u> feliz</p>
+      <p class="ru">Меняются артикль и существительное, а <i>feliz</i> остаётся как есть.</p>
+    </div>
+    <p class="uni-stop">Не заучивать! Просто запомнить и привыкнуть со временем.</p>
+    <p>Обычно это слова на:</p>
+    <ul class="uni">
+      <li>-e (inteligente, grande, estudante, cliente)</li>
+      <li>-ista (turista, dentista, otimista)</li>
+      <li>-z (feliz)</li>
+      <li>-l (fácil, azul; бывают исключения: espanhol → espanhola)</li>
+      <li>-m (jovem)</li>
+      <li>-ar (familiar, militar)</li>
+    </ul>
+  </section>
+
+</main>
+</div>
+</body>
+</html>
