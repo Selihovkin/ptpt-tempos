@@ -1,7 +1,7 @@
 # Caderno: наглядные конспекты PT-PT
 
 Наглядные конспекты европейского португальского для русскоязычных:
-шесть времён глагола (Pretérito Perfeito Simples, Pretérito Imperfeito, Pretérito Perfeito Composto,
+семь времён глагола (Pretérito Mais-que-perfeito Composto, Pretérito Perfeito Simples, Pretérito Imperfeito, Pretérito Perfeito Composto,
 Presente do Indicativo, Presente Contínuo, Futuro Próximo) то, как меняется род, и причастия.
 
 Сайт: https://selihovkin.github.io/ptpt-tempos/
