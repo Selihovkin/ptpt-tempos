@@ -257,3 +257,4 @@ details.more > .aside { margin-top: 8px; }
 .hub-d { grid-column: 1; color: var(--muted); font-size: 0.95rem; }
 .hub-mark { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 5px; align-items: center; color: var(--muted); font-size: 1.1rem; }
 .hub-mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--t); }
+.hub-mark-txt { font-size: 0.85rem; font-family: var(--f-mono); }

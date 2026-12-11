@@ -2,7 +2,7 @@
 
 Наглядные конспекты европейского португальского для русскоязычных:
 шесть времён глагола (Pretérito Perfeito Simples, Pretérito Imperfeito, Pretérito Perfeito Composto,
-Presente do Indicativo, Presente Contínuo, Futuro Próximo) и то, как меняется род.
+Presente do Indicativo, Presente Contínuo, Futuro Próximo) то, как меняется род, и причастия.
 
 Сайт: https://selihovkin.github.io/ptpt-tempos/
 
@@ -12,6 +12,7 @@ Presente do Indicativo, Presente Contínuo, Futuro Próximo) и то, как м�
 index.html          главная: список тем
 tempos/             все времена на одной шкале и листы-конспекты, по папке на время
 genero/             как меняется род
+participios/        причастия
 pps/ pi/ … (в корне) переадресация со старых адресов на tempos/
 assets/style.css    все стили
 404.html            страница «не найдено»

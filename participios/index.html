@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Particípios · Caderno</title>
+<meta name="claude:search" content="Конспект по португальскому языку о причастиях (particípio passado). Что такое причастие, как оно образуется от глаголов на -ar и -er/-ir (-ado, -ido) и список неправильных причастий: aberto, dito, escrito, feito, posto, visto, vindo. Белый лист в духе школьной тетради.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Причастия» ----------
+   Тот же лист, что «Как меняется род»: белый фон, чёрные заголовки, фон не раскрашиваем без нужды.
+   Жирным — только окончание или то, что необычно. */
+.c-plain { --t: var(--ink); --t-soft: var(--band); }
+.top.c-plain { max-width: 50rem; border-bottom-color: var(--line-strong); }
+.c-plain .sheet { max-width: 50rem; grid-template-columns: minmax(0, 1fr); }
+.c-plain .box-title { color: var(--ink); }
+.c-plain b { font-weight: 700; color: var(--ink); }
+.c-plain .pt { font-weight: 400; }
+
+/* что такое причастие */
+.what { display: grid; gap: 10px; }
+.ru-ex { display: grid; gap: 4px; padding-left: 14px; border-left: 3px solid var(--line-strong); }
+.ru-ex .arrow { color: var(--muted); }
+.ru-ex .tag { font-size: 0.85rem; color: var(--muted); }
+
+/* правильные: две колонки, примеры прямо под своей формулой */
+.reg { display: grid; gap: 12px; }
+@media (min-width: 620px) { .reg { grid-template-columns: 1fr 1fr; } }
+.reg-col { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 12px; align-content: start; }
+.reg-head { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.reg-k { font-size: 0.85rem; color: var(--muted); }
+.reg-f { font-size: 1.25rem; }
+.pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pairs li { display: grid; grid-template-columns: minmax(0, 7.5rem) auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.pairs .arrow { color: var(--muted); }
+.pairs .ru { display: block; font-size: 0.82rem; }
+.reg-note { font-size: 0.88rem; color: var(--muted); padding-top: 10px; border-top: 1px dashed var(--line-strong); }
+
+/* неправильные */
+.irr-lead { display: grid; gap: 6px; }
+.irr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.irr li { display: grid; grid-template-columns: minmax(0, 9rem) auto minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.irr .arrow { color: var(--muted); }
+.irr .inf .ru { display: block; font-size: 0.82rem; }
+.irr .part { font-size: 1.08rem; }
+.irr .not { font-size: 0.82rem; color: var(--muted); margin-left: 10px; }
+.irr .not s { text-decoration-color: #A8323F; }
+.aside { font-size: 0.88rem; color: var(--muted); }
+@media (max-width: 420px) { .irr li { grid-template-columns: minmax(0, 7.5rem) auto minmax(0, 1fr); } .irr .not { display: block; margin-left: 0; } }
+
+/* причастие как прилагательное */
+.adj { display: grid; gap: 4px; padding-left: 14px; border-left: 3px solid var(--line-strong); }
+</style>
+</head>
+<body>
+<header class="top tense-page c-plain">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <h1>Particípios: причастия</h1>
+      <p class="tp-lead">Как из глагола получить «какой»: falado, comido, feito</p>
+    </div>
+  </div>
+</header>
+<div class="c-plain">
+<main class="sheet">
+
+  <section class="box">
+    <h2 class="box-title">Что такое причастие</h2>
+    <div class="what">
+      <p><b>Причастие — это форма глагола.</b></p>
+      <div class="ru-ex">
+        <p>Суп вскипел <span class="tag">(глагол: что сделал?)</span></p>
+        <p><span class="arrow">→</span> вскипевший суп <span class="tag">(суп какой? — причастие)</span></p>
+      </div>
+      <p>Иногда говорят, что причастие — «гибрид глагола и прилагательного»: отвечает на вопрос «какой?», но образовано от «что делать?».</p>
+      <p>В португальском причастие почти всегда <b>прошедшего времени</b>: не «кипящий», а «вскипевший»; не «пишущий», а «написанный».</p>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Как образуется</h2>
+    <p>Убираем окончание инфинитива и добавляем новое:</p>
+    <div class="reg">
+      <div class="reg-col">
+        <div class="reg-head">
+          <span class="reg-k">Глаголы на -ar</span>
+          <span class="reg-f pt">-ar → <b>-ado</b></span>
+        </div>
+        <ul class="pairs">
+          <li><span class="pt">falar<span class="ru">говорить</span></span><span class="arrow">→</span><span class="pt">fal<b>ado</b></span></li>
+          <li><span class="pt">trabalhar<span class="ru">работать</span></span><span class="arrow">→</span><span class="pt">trabalh<b>ado</b></span></li>
+          <li><span class="pt">comprar<span class="ru">покупать</span></span><span class="arrow">→</span><span class="pt">compr<b>ado</b></span></li>
+        </ul>
+      </div>
+      <div class="reg-col">
+        <div class="reg-head">
+          <span class="reg-k">Глаголы на -er и -ir</span>
+          <span class="reg-f pt">-er, -ir → <b>-ido</b></span>
+        </div>
+        <ul class="pairs">
+          <li><span class="pt">comer<span class="ru">есть</span></span><span class="arrow">→</span><span class="pt">com<b>ido</b></span></li>
+          <li><span class="pt">beber<span class="ru">пить</span></span><span class="arrow">→</span><span class="pt">beb<b>ido</b></span></li>
+          <li><span class="pt">partir<span class="ru">уезжать / ломать</span></span><span class="arrow">→</span><span class="pt">part<b>ido</b></span></li>
+          <li><span class="pt">dormir<span class="ru">спать</span></span><span class="arrow">→</span><span class="pt">dorm<b>ido</b></span></li>
+        </ul>
+        <p class="reg-note">Но <i>abrir → aberto</i>: это исключение, оно ниже.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Неправильные причастия</h2>
+    <div class="irr-lead">
+      <p>Их немного, и почти все кончаются на <b>-to</b>. Выбивается только <i>vindo</i>.</p>
+    </div>
+    <ul class="irr">
+      <li><span class="inf pt">abrir<span class="ru">открывать</span></span><span class="arrow">→</span><span class="part pt"><b>aberto</b><span class="not">а не <s>abrido</s></span></span></li>
+      <li><span class="inf pt">dizer<span class="ru">говорить, сказать</span></span><span class="arrow">→</span><span class="part pt"><b>dito</b><span class="not">а не <s>dizido</s></span></span></li>
+      <li><span class="inf pt">escrever<span class="ru">писать</span></span><span class="arrow">→</span><span class="part pt"><b>escrito</b><span class="not">а не <s>escrevido</s></span></span></li>
+      <li><span class="inf pt">fazer<span class="ru">делать</span></span><span class="arrow">→</span><span class="part pt"><b>feito</b><span class="not">а не <s>fazido</s></span></span></li>
+      <li><span class="inf pt">pôr<span class="ru">класть</span></span><span class="arrow">→</span><span class="part pt"><b>posto</b></span></li>
+      <li><span class="inf pt">ver<span class="ru">видеть</span></span><span class="arrow">→</span><span class="part pt"><b>visto</b><span class="not">а не <s>vido</s></span></span></li>
+      <li><span class="inf pt">vir<span class="ru">приходить</span></span><span class="arrow">→</span><span class="part pt"><b>vindo</b></span></li>
+    </ul>
+    <p class="aside">Не путать: <i>visto</i> — от <i>ver</i> (видеть), <i>vindo</i> — от <i>vir</i> (приходить).</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Причастие как прилагательное</h2>
+    <p>Когда причастие отвечает на вопрос «какой?», оно подстраивается под род и число, как любое прилагательное:</p>
+    <div class="adj">
+      <p class="pt">o livro abert<b>o</b> · a porta abert<b>a</b> · as janelas abert<b>as</b></p>
+      <p class="ru">открытая книга · открытая дверь · открытые окна</p>
+    </div>
+    <p class="aside">После <i>ter</i> (tenho falado, tinha feito) причастие не меняется: <i>Ela tem escrito muito.</i> Подробнее про это время — в <a href="../tempos/ppc/">Pretérito Perfeito Composto</a>.</p>
+  </section>
+
+</main>
+</div>
+</body>
+</html>
