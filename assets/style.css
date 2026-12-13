@@ -299,3 +299,6 @@ dialog.names::backdrop { background: rgba(20,30,50,.35); }
 
 .names-sense { display: grid; gap: 4px; font-style: italic; padding-left: 14px; border-left: 3px solid var(--line-strong); }
 .names-sense .nm { font-style: normal; font-weight: 600; }
+
+.page-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
+a.names-open { display: inline-flex; align-items: center; }

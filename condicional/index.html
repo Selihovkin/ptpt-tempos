@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Condicional · Caderno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Condicional» ----------
+   Тот же белый лист, что «Род» и «Причастия»: фон не раскрашиваем без нужды,
+   жирным — только окончания и то, что необычно. */
+.c-plain { --t: var(--ink); --t-soft: var(--band); }
+.top.c-plain { max-width: 50rem; border-bottom-color: var(--line-strong); }
+.c-plain .sheet { max-width: 50rem; grid-template-columns: minmax(0, 1fr); }
+.c-plain .box-title { color: var(--ink); }
+.c-plain b { font-weight: 700; color: var(--ink); }
+.c-plain .pt { font-weight: 400; }
+.c-plain s { text-decoration-color: #A8323F; text-decoration-thickness: 2px; }
+
+.intro { display: grid; gap: 10px; }
+.quote { display: grid; gap: 4px; padding-left: 14px; border-left: 3px solid var(--line-strong); }
+.practice { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+
+/* переключатель таблиц */
+.tabs { justify-self: start; display: inline-flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.tab { font: inherit; font-size: 0.88rem; min-height: 36px; padding: 4px 14px; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.endings { border-collapse: collapse; width: 100%; }
+.endings th, .endings td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.endings thead th { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.endings tbody th { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.endings .end { font-family: var(--f-mono); }
+.endings .base { font-size: 0.85rem; color: var(--muted); }
+.endings .pi { background: var(--band); }
+.endings .ex { font-family: var(--f-display); font-style: italic; color: var(--muted); font-size: 0.95rem; }
+.scroll { overflow-x: auto; }
+@media (max-width: 600px) {
+  #tbl-pi .hide-sm { display: none; }
+  #tbl-pi .endings th, #tbl-pi .endings td { padding: 8px 6px; }
+  #tbl-pi .endings tbody th { white-space: normal; }
+}
+.irr { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.aside { font-size: 0.9rem; color: var(--muted); }
+
+/* справка про você */
+.ref { border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; }
+.ref summary { cursor: pointer; padding: 12px 0; font-weight: 600; min-height: 44px; }
+.ref[open] { padding-bottom: 16px; }
+.ref-body { display: grid; gap: 10px; }
+.ref-body ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.ref-body ul ul { margin-top: 6px; }
+
+/* примеры */
+.ex-group { display: grid; gap: 8px; }
+.ex-group + .ex-group { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ex-k { font-weight: 700; }
+.exs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.exs li { display: grid; gap: 2px; }
+.exs .talk { font-size: 0.88rem; color: var(--muted); }
+.exs .talk i { color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="top tense-page c-plain">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <p class="form"><span class="abbr">eu falaria</span></p>
+      <h1>Condicional</h1>
+      <p class="tp-lead">Не время, а наклонение! Португальское «бы»</p>
+    </div>
+  </div>
+</header>
+<div class="c-plain">
+<main class="sheet">
+
+  <section class="box">
+    <h2 class="box-title">Что это</h2>
+    <div class="intro">
+      <p>Буквально — «условное наклонение», т. е. действие, зависящее от условия.</p>
+      <div class="quote">
+        <p>«Я бы хотел кофе» (если вы не против)</p>
+        <p>«Я бы купил, если бы были деньги»</p>
+      </div>
+      <p>Очень похож на PI (<a href="../tempos/pi/">Pretérito Imperfeito</a>), но окончания лепим целиком к инфинитиву, а не к корню глагола.</p>
+      <p><b>На практике:</b></p>
+      <ul class="practice">
+        <li><b>PI</b> — почти всегда в разговорной речи: <i>Eu queria um café</i>, а не <s>Eu quereria um café</s>.</li>
+        <li><b>Condicional</b> — когда <b>очень</b> уважительное обращение и/или переписка. Это то самое уважительное «Вы» — только само местоимение <i>você</i> в Португалии не используем (справка ниже).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Как образуется</h2>
+    <div class="tabs" role="tablist" aria-label="Таблица окончаний">
+      <button type="button" class="tab" role="tab" id="tab-c" aria-selected="true" aria-controls="tbl-c">Condicional</button>
+      <button type="button" class="tab" role="tab" id="tab-pi" aria-selected="false" aria-controls="tbl-pi">Сравнить с PI</button>
+    </div>
+
+    <div id="tbl-c" role="tabpanel" aria-labelledby="tab-c" class="scroll">
+      <table class="endings">
+        <thead><tr><th></th><th>Окончание</th><th>falar</th></tr></thead>
+        <tbody>
+          <tr><th>eu</th><td class="end">-ia</td><td class="ex">falar<b>ia</b></td></tr>
+          <tr><th>tu</th><td class="end">-ias</td><td class="ex">falar<b>ias</b></td></tr>
+          <tr><th>ele, ela, você</th><td class="end">-ia</td><td class="ex">falar<b>ia</b></td></tr>
+          <tr><th>nós</th><td class="end">-íamos</td><td class="ex">falar<b>íamos</b></td></tr>
+          <tr><th>eles, elas, vocês</th><td class="end">-iam</td><td class="ex">falar<b>iam</b></td></tr>
+        </tbody>
+      </table>
+      <p class="aside">К <b>инфинитиву целиком</b>, одинаково для -ar, -er и -ir: falar<b>ia</b>, comer<b>ia</b>, partir<b>ia</b>.</p>
+    </div>
+
+    <div id="tbl-pi" role="tabpanel" aria-labelledby="tab-pi" class="scroll" hidden>
+      <table class="endings">
+        <thead>
+          <tr><th></th><th colspan="2" class="c-head">Condicional</th><th colspan="2" class="pi">PI</th></tr>
+          <tr><th></th><th>-ar, -er, -ir</th><th class="hide-sm"></th><th class="pi">-ar</th><th class="pi">-er, -ir</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>eu</th><td class="end">-ia</td><td class="ex hide-sm">falar<b>ia</b></td><td class="end pi">-ava</td><td class="end pi">-ia</td></tr>
+          <tr><th>tu</th><td class="end">-ias</td><td class="ex hide-sm">falar<b>ias</b></td><td class="end pi">-avas</td><td class="end pi">-ias</td></tr>
+          <tr><th>ele, ela, você</th><td class="end">-ia</td><td class="ex hide-sm">falar<b>ia</b></td><td class="end pi">-ava</td><td class="end pi">-ia</td></tr>
+          <tr><th>nós</th><td class="end">-íamos</td><td class="ex hide-sm">falar<b>íamos</b></td><td class="end pi">-ávamos</td><td class="end pi">-íamos</td></tr>
+          <tr><th>eles, elas, vocês</th><td class="end">-iam</td><td class="ex hide-sm">falar<b>iam</b></td><td class="end pi">-avam</td><td class="end pi">-iam</td></tr>
+          <tr><th class="base">к чему</th><td class="base c-base" colspan="2">инфинитив целиком: falar-</td><td class="base pi" colspan="2">только корень: fal-, com-</td></tr>
+        </tbody>
+      </table>
+      <p class="aside">Окончания Condicional — те же, что у PI на -er/-ir. Разница в том, к чему их лепим: <i>comer<b>ia</b></i> (бы съел) — <i>com<b>ia</b></i> (ел).</p>
+    </div>
+
+    <p><b>Неправильных всего три</b> — у них выпадает <i>-ze-</i>:</p>
+    <p class="irr pt"><span>fazer → <b>faria</b></span><span>dizer → <b>diria</b></span><span>trazer → <b>traria</b></span></p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Примеры</h2>
+    <div class="ex-group">
+      <p class="ex-k">Вежливая просьба, желание</p>
+      <ul class="exs">
+        <li><span class="pt"><b>Gostaria</b> de marcar uma consulta.</span><span class="ru">Я бы хотел записаться на приём.</span><span class="talk">в разговоре: <i>Queria marcar uma consulta.</i></span></li>
+        <li><span class="pt"><b>Poderia</b> repetir, por favor?</span><span class="ru">Не могли бы вы повторить?</span><span class="talk">в разговоре: <i>Podia repetir?</i></span></li>
+        <li><span class="pt"><b>Seria</b> possível mudar a data?</span><span class="ru">Можно было бы перенести дату?</span></li>
+      </ul>
+    </div>
+    <div class="ex-group">
+      <p class="ex-k">В письме</p>
+      <ul class="exs">
+        <li><span class="pt"><b>Gostaria</b> de saber se ainda há quartos disponíveis.</span><span class="ru">Хотел бы узнать, есть ли ещё свободные номера.</span></li>
+        <li><span class="pt"><b>Agradeceria</b> uma resposta breve.</span><span class="ru">Был бы признателен за скорый ответ.</span></li>
+      </ul>
+    </div>
+    <div class="ex-group">
+      <p class="ex-k">«Если бы…»</p>
+      <ul class="exs">
+        <li><span class="pt">Se tivesse dinheiro, <b>compraria</b> uma casa na praia.</span><span class="ru">Если бы были деньги, я бы купил дом у моря.</span><span class="talk">в разговоре: <i>…comprava uma casa na praia.</i></span></li>
+        <li><span class="pt">No teu lugar, <b>falaria</b> com ele.</span><span class="ru">На твоём месте я бы с ним поговорил.</span><span class="talk">в разговоре: <i>…falava com ele.</i></span></li>
+      </ul>
+      <p class="aside"><i>tivesse</i> — это уже другое наклонение (Imperfeito do Conjuntivo). Пока достаточно узнавать связку «se tivesse…, compraria».</p>
+    </div>
+    <div class="ex-group">
+      <p class="ex-k">Будущее, увиденное из прошлого</p>
+      <ul class="exs">
+        <li><span class="pt">Ele disse que <b>viria</b> às oito.</span><span class="ru">Он сказал, что придёт в восемь.</span><span class="talk">в разговоре: <i>Ele disse que vinha às oito.</i></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="box">
+    <details class="ref">
+      <summary>Справка: почему не говорим <i>você</i></summary>
+      <div class="ref-body">
+        <p>В Португалии обращение <i>você</i> (уважительное «Вы») звучит на грани оскорбления. Например, как издевательство в духе «Вы, ваше Величество!» или грубо в духе «что Вы себе позволяете, сударь!» (например, если начальник так скажет подчинённому).</p>
+        <p><b>Поэтому:</b></p>
+        <ul>
+          <li>никогда не используем само местоимение <s>você</s>;</li>
+          <li>либо (вообще без местоимения) используем форму третьего лица, как для <i>ele/ela</i>, чтобы обратиться к человеку в уважительной манере: <i>Quer um café?</i> — Хотите кофе?</li>
+          <li>либо заменяем <s>você</s> на:
+            <ul>
+              <li><i>o senhor / a senhora</i> — <i>A senhora quer um café?</i></li>
+              <li><i>o doutor / a doutora</i></li>
+              <li>имя: <i>O João quer vir connosco?</i> — Жуан, хотите с нами?</li>
+              <li>и так далее.</li>
+            </ul>
+          </li>
+        </ul>
+        <p><b>Во множественном числе всё иначе:</b> <i>vocês</i> — обычное «вы» к нескольким людям, так говорят все и везде.</p>
+        <p><b>Исключения</b> (когда оставляем <i>você</i> или что-то вроде <i>você</i>). Кратко — их нет. Но если очень хочется, то можно встретить:</p>
+        <ul>
+          <li>в очень официальных обращениях — в рекламе и инструкциях;</li>
+          <li><i>V. Ex.ª</i> (<i>Vossa Excelência</i> — «Ваше Превосходительство») — стандартное обращение к руководителям, чиновникам и организациям (но и там можно просто менять на <i>o senhor / a senhora</i> + должность или фамилия);</li>
+          <li>обращение к дворянам <i>Vossa Mercê</i> («Ваша Милость») :) Кстати, именно из <i>Vossa Mercê</i> со временем и получилось <i>você</i>.</li>
+        </ul>
+        <p class="aside">Если слышите <i>você</i> на каждом шагу в сериалах и роликах — так звучит по-бразильски, португальцы так не обращаются.</p>
+      </div>
+    </details>
+  </section>
+
+</main>
+</div>
+<script>
+// переключатель таблиц: по умолчанию видна первая
+{
+  const tabs = [...document.querySelectorAll('.tab')];
+  const pick = t => tabs.forEach(b => {
+    const on = b === t;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach(b => b.addEventListener('click', () => pick(b)));
+  document.querySelector('.tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = tabs.indexOf(document.activeElement);
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); pick(next);
+  });
+}
+</script>
+</body>
+</html>
