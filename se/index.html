@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Частица se · Caderno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Частица se» ----------
+   Тот же белый лист, что «Род», «Причастия», «Condicional».
+   Жирным — сама частица; магнит 🧲 притягивает её, ⚪ — место, откуда она прыгнула. */
+.c-plain { --t: var(--ink); --t-soft: var(--band); }
+.top.c-plain { max-width: 50rem; border-bottom-color: var(--line-strong); }
+.c-plain .sheet { max-width: 50rem; grid-template-columns: minmax(0, 1fr); }
+.c-plain .box-title { color: var(--ink); }
+.c-plain b { font-weight: 700; color: var(--ink); }
+.c-plain .pt { font-weight: 400; }
+.c-plain s { text-decoration-color: #A8323F; text-decoration-thickness: 2px; }
+.ru u { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.sub { font-weight: 700; margin-top: 4px; }
+.exs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.exs li { display: grid; gap: 2px; }
+.aside { font-size: 0.9rem; color: var(--muted); }
+.ref { border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; }
+.ref summary { cursor: pointer; padding: 12px 0; min-height: 44px; color: var(--muted); }
+.ref[open] { padding-bottom: 14px; }
+.ref-body { display: grid; gap: 8px; font-size: 0.95rem; }
+
+/* таблица частиц */
+.parts { border-collapse: collapse; width: 100%; max-width: 30rem; }
+.parts th, .parts td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.parts thead th { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.parts tbody th { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.parts .p { font-family: var(--f-mono); font-weight: 600; }
+.parts .ex { font-family: var(--f-display); font-style: italic; }
+
+/* магниты */
+.mags { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mags li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.not-mag { font-size: 0.92rem; }
+
+/* фраза с прыжком частицы: стрелка рисуется скриптом от ⚪ к новому месту */
+.mv { position: relative; padding-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.32em; font-size: 1.12rem; }
+.mv .w.to { font-weight: 700; padding: 0 3px; border-radius: 4px; background: var(--band); }
+.mv .ghost { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; border: 1.5px dashed var(--muted); align-self: center; }
+.mv .fence { font-size: 0.95em; }
+.mv svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mv svg path { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mv-row { display: grid; gap: 4px; }
+.mv-row + .mv-row { margin-top: 8px; }
+.pair { display: block; }
+.mv:not([data-mv]) { padding-top: 0; }
+.pair .arrow { color: var(--muted); }
+
+/* три группы правил: тонкая цветная полоса сверху, цветной заголовок и частица того же цвета */
+.g1 { --g: #2E5C8A; --g-soft: #E8EFF6; }
+.g2 { --g: #2F7A5B; --g-soft: #E6F2EC; }
+.g3 { --g: #9A5B13; --g-soft: #F6EEE3; }
+.box.g { border-top: 4px solid var(--g); }
+.c-plain .box.g .box-title { color: var(--g); }
+.c-plain .g .pt b, .c-plain .g .parts .p, .c-plain .g .mv b { color: var(--g); }
+.g .mv .w.to { background: var(--g-soft); color: var(--g); }
+/* «где стоит частица» — часть блока reflexos, а не новая группа */
+.inner { display: grid; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+.inner-title { font-size: 1rem; font-weight: 700; color: var(--g); }
+/* двойное se — уточнение ко всему выше: серое и неброское */
+.box.note { border-style: dashed; box-shadow: none; }
+.c-plain .box.note .box-title { color: var(--muted); }
+.note .mv .w.to { background: var(--band); }
+</style>
+</head>
+<body>
+<header class="top tense-page c-plain">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <p class="form"><span class="abbr">se</span></p>
+      <h1>Частица se</h1>
+      <p class="tp-lead">Два разных слова: «если / ли» и «-ся». И где ставить частицу</p>
+    </div>
+  </div>
+</header>
+<div class="c-plain">
+<main class="sheet">
+
+  <section class="box g g1">
+    <h2 class="box-title">Se как условие: «если» или «ли»</h2>
+    <p class="sub">«Если» — без дефиса, в начале условия</p>
+    <ul class="exs">
+      <li><span class="pt"><b>Se</b> chover, ficamos em casa.</span><span class="ru">Если пойдёт дождь, останемся дома.</span></li>
+      <li><span class="pt"><b>Se</b> tivesse dinheiro, comprava uma casa.</span><span class="ru">Если бы были деньги, купил бы дом.</span></li>
+    </ul>
+    <p class="sub">«Ли» — без дефиса, не в начале предложения</p>
+    <ul class="exs">
+      <li><span class="pt">Não sei <b>se</b> ele vem hoje.</span><span class="ru">Я не знаю, придёт ли он сегодня.</span></li>
+      <li><span class="pt">Perguntei-lhe <b>se</b> queria café.</span><span class="ru">Я спросил его, хочет ли он кофе.</span></li>
+    </ul>
+  </section>
+
+  <section class="box g g2">
+    <h2 class="box-title">Se как «-ся»: reflexos</h2>
+    <p>Действие направлено на себя или друг на друга.</p>
+    <ul class="exs">
+      <li><span class="pt">Ele veste-<b>se</b> rápido.</span><span class="ru">Он одевает<u>ся</u> быстро (одевает себя).</span></li>
+      <li><span class="pt">Ela olhou-<b>se</b> ao espelho.</span><span class="ru">Она посмотрела<u>сь</u> в зеркало (посмотрела на себя).</span></li>
+      <li><span class="pt">Eles amam-<b>se</b>.</span><span class="ru">Они любят друг друга.</span></li>
+      <li><span class="pt">Os irmãos abraçaram-<b>se</b>.</span><span class="ru">Братья обняли друг друга.</span></li>
+    </ul>
+    <details class="ref">
+      <summary>Разновидности reflexos — можно не разбираться</summary>
+      <div class="ref-body">
+        <p>Бывают «истинно возвратные» (<i>lavar-se</i> — мыться, <i>vestir-se</i> — одеваться), «взаимные» (<i>amar-se</i> — любить друг друга, <i>ver-se</i> — видеться друг с другом) и «формально возвратные», в которых нет смысла «про себя», просто их нельзя по-другому писать (<i>queixar-se</i> — жаловаться, <i>rir-se</i> — смеяться).</p>
+        <p>Но нам это всё не важно: это всё reflexos, и правила написания везде одинаковые.</p>
+      </div>
+    </details>
+    <p>Для остальных местоимений — другие частицы:</p>
+    <table class="parts">
+      <thead><tr><th>Кто</th><th>Частица</th><th>Пример</th></tr></thead>
+      <tbody>
+        <tr><th>eu</th><td class="p">-me</td><td class="ex">levanto-me</td></tr>
+        <tr><th>tu</th><td class="p">-te</td><td class="ex">levantas-te</td></tr>
+        <tr><th>você, ele, ela</th><td class="p">-se</td><td class="ex">levanta-se</td></tr>
+        <tr><th>nós</th><td class="p">-nos</td><td class="ex">levantamo-nos</td></tr>
+        <tr><th>vocês, eles, elas</th><td class="p">-se</td><td class="ex">levantam-se</td></tr>
+      </tbody>
+    </table>
+    <p class="aside">С <i>nós</i> глагол теряет <i>s</i> на конце: <i>levantamos + nos → levantamo-nos</i>.</p>
+
+    <div class="inner">
+    <h3 class="inner-title">Где стоит частица: слова-магниты</h3>
+    <p>По умолчанию — после глагола, с дефисом. Но частица подчиняется словам-магнитам: они притягивают её и ставят перед глаголом.</p>
+    <p>Магнит — любое слово-приправа, которое окрашивает факт или меняет его смысл (превращает в вопрос или отрицание).</p>
+    <ul class="mags">
+      <li><span>🧲</span><span>все отрицания: <i>não, nunca</i></span></li>
+      <li><span>🧲</span><span>все вопросительные слова: <i>onde, como, quem</i>; союзы <i>que, se, quando</i></span></li>
+      <li><span>🧲</span><span>другие слова, перекрашивающие факт, типа <i>já, ainda, também, tudo, alguém</i></span></li>
+    </ul>
+    <p class="aside not-mag">А вот <i>e</i> и <i>mas</i> — не магниты: <i>Levantei-me <b>e</b> vesti-me.</i></p>
+
+    <div class="mv-row">
+      <p class="pt pair">Ele chama-<b>se</b> Pedro. <span class="arrow">↓</span></p>
+      <p class="mv pt" data-mv><span class="w">Ele</span><span class="w">🧲 não</span><span class="w to">se</span><span class="w">chama</span><span class="ghost" aria-hidden="true"></span><span class="w">Pedro.</span></p>
+      <p class="aside">Слово-магнит <i>não</i>.</p>
+    </div>
+    <div class="mv-row">
+      <p class="pt pair">Diz-<b>se</b> assim. <span class="arrow">↓</span></p>
+      <p class="mv pt" data-mv><span class="w">🧲 Como</span><span class="w to">se</span><span class="w">diz</span><span class="ghost" aria-hidden="true"></span><span class="w">?</span></p>
+      <p class="aside">Вопросительное слово-магнит <i>como</i>.</p>
+    </div>
+
+    <p class="sub">Подсказка, чтобы магниты не мерещились везде: запятая — это антимагнит, работает как забор</p>
+    <div class="mv-row">
+      <p class="mv pt"><span class="w">🧲 Quando</span><span class="w">cheguei,</span><span class="w fence" aria-label="забор">🧱</span><span class="w">sentei-<b>me</b></span><span class="w">logo.</span></p>
+      <p class="ru">Когда я пришёл, сразу сел.</p>
+      <p class="aside"><i>Quando</i> — магнит, но запятая отсекла его, и частица осталась на своём месте.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="box g g3">
+    <h2 class="box-title">Se как «неодушевлённый reflexos»: «тут делают / тут принято»</h2>
+    <p>В этом случае <i>se</i> — часть безличной конструкции. Нет конкретной персоны, речь ни на кого не направлена. Это просто общее правило, или традиция, или процесс, который идёт сам по себе.</p>
+    <p><b>NB:</b> всегда только <b>se</b>, <s>таблица частиц me / te / se / nos</s> не применяется.</p>
+    <p class="aside">Исторически эта группа отпочковалась от reflexos, когда пришла идея, что неодушевлённые предметы могут сами что-то делать, типа «дом продаёт себя».</p>
+    <ul class="exs">
+      <li><span class="pt">Vende-<b>se</b> casa.</span><span class="ru">Продаёт<u>ся</u> дом (один дом → глагол <i>vende</i>).</span></li>
+      <li><span class="pt">Vende<b>m</b>-<b>se</b> casas.</span><span class="ru">Продают<u>ся</u> дома (много домов → глагол <i>vendem</i>).</span></li>
+      <li><span class="pt">Aluga-<b>se</b> quarto.</span><span class="ru">Сдаёт<u>ся</u> комната.</span></li>
+      <li><span class="pt">Aluga<b>m</b>-<b>se</b> quartos.</span><span class="ru">Сдают<u>ся</u> комнаты.</span></li>
+      <li><span class="pt">Como <b>se</b> diz isso em português?</span><span class="ru">Как это <u>говорится</u> (как говорят) по-португальски?</span></li>
+      <li><span class="pt">Come-<b>se</b> muito bem neste restaurante.</span><span class="ru">В этом ресторане очень вкусно <u>кормят</u> / едят.</span></li>
+    </ul>
+  </section>
+
+  <section class="box note">
+    <h2 class="box-title">Если встретим — не пугаемся: бывает двойное se</h2>
+    <p class="pt">Não sei <b>se se</b> pode entrar.</p>
+    <p class="mv pt" data-mv><span class="w">Não sei</span><span class="w">🧲 se</span><span class="w to">se</span><span class="w">pode</span><span class="ghost" aria-hidden="true"></span><span class="w">entrar.</span></p>
+    <p class="ru">Не знаю, можно <u>ли</u> войти.</p>
+    <p class="aside">Первое <i>se</i> = «ли», второе <i>se</i> = безличное. Оно было после <i>pode</i> (<i>pode-se entrar</i> — можно войти), но перепрыгнуло, потому что его примагнитило первое <i>se</i>.</p>
+  </section>
+
+</main>
+</div>
+<script>
+// стрелка-прыжок: от ⚪ (где частица стояла) к её новому месту перед глаголом
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const draw = p => {
+    const g = p.querySelector('.ghost'), t = p.querySelector('.to');
+    if (!g || !t) return;
+    let svg = p.querySelector('svg');
+    if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); p.appendChild(svg); }
+    const r = p.getBoundingClientRect(), a = g.getBoundingClientRect(), b = t.getBoundingClientRect();
+    const x1 = a.left + a.width / 2 - r.left, y1 = a.top - r.top - 2;
+    const x2 = b.left + b.width / 2 - r.left, y2 = b.top - r.top - 1;
+    const top = Math.max(2, Math.min(y1, y2) - 20);
+    svg.innerHTML = '<path d="M' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + top + ', ' + x2 + ' ' + top + ', ' + x2 + ' ' + y2 + '"/>' +
+      '<path d="M' + (x2 - 5) + ' ' + (y2 - 7) + ' L ' + x2 + ' ' + y2 + ' L ' + (x2 + 5) + ' ' + (y2 - 7) + '"/>';
+  };
+  const all = () => document.querySelectorAll('[data-mv]').forEach(draw);
+  const ro = new ResizeObserver(all);
+  document.querySelectorAll('[data-mv]').forEach(p => ro.observe(p));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  all();
+}
+</script>
+</body>
+</html>
