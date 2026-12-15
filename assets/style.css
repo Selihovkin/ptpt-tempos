@@ -13,7 +13,7 @@
   --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --radius: 10px;
   /* карточки делят ширину экрана на семь, но не уже 13rem и не шире 19rem */
-  --card-w: clamp(13rem, calc((100vw - 200px) / 7), 19rem);
+  --card-w: clamp(13rem, calc((100vw - 220px) / 8), 19rem);
   color-scheme: light;
 }
 .c-mqp  { --t: #3D4F6B; --t-soft: #E4E8EF; }
@@ -23,6 +23,7 @@
 .c-pres { --t: #2A7A2E; --t-soft: #E2F0E3; }
 .c-cont { --t: #5A7A12; --t-soft: #EDF1DC; }
 .c-fut  { --t: #B84A14; --t-soft: #FBE7DA; }
+.c-fs   { --t: #7A4A1E; --t-soft: #F3E9DF; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -302,3 +303,14 @@ dialog.names::backdrop { background: rgba(20,30,50,.35); }
 
 .page-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
 a.names-open { display: inline-flex; align-items: center; }
+
+/* карточка без листа-конспекта: не ссылка, кнопка «Открыть» заменена подписью */
+.tense-soon { cursor: default; }
+.tense-soon .tense-later { color: var(--muted); font-weight: 500; }
+.soon-note { font-size: 0.85rem; color: var(--muted); }
+.tense-soon:hover { transform: none; box-shadow: none; border-color: var(--line); border-top-color: var(--t); }
+
+/* альтернативное название времени: мелко, курсивом, не спорит с главным */
+.alias { display: block; margin-top: 4px; font-family: var(--f-body); font-size: 0.8rem; font-weight: 400; font-style: italic; color: var(--muted); line-height: 1.35; }
+.tense-page .alias { font-size: 0.92rem; margin-top: 2px; }
+.trap-pair .ok b { color: #2A7A2E; }

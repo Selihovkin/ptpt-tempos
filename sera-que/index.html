@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Será que…? · Caderno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Será que…?» ----------
+   Тот же белый лист, что «Род», «Причастия», «Частица se»: фон не раскрашиваем без нужды.
+   Жирным — само «Será que», серым — подсказка, какое время стоит дальше. */
+.c-plain { --t: var(--ink); --t-soft: var(--band); }
+.top.c-plain { max-width: 50rem; border-bottom-color: var(--line-strong); }
+.c-plain .sheet { max-width: 50rem; grid-template-columns: minmax(0, 1fr); }
+.c-plain .box-title { color: var(--ink); }
+.c-plain b { font-weight: 700; color: var(--ink); }
+.c-plain .pt { font-weight: 400; }
+.aside { font-size: 0.9rem; color: var(--muted); }
+.formula-line { font-size: 1.15rem; }
+.formula-line .plus { color: var(--muted); padding: 0 4px; }
+.exs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.exs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; }
+.exs .ru { grid-column: 1; }
+.exs .tag { grid-column: 2; grid-row: 1 / span 2; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.exs .tag a { color: inherit; }
+.shades { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.shades li { display: grid; gap: 2px; }
+.shade-k { font-weight: 700; }
+.answers { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.answers span { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-style: italic; }
+@media (max-width: 480px) { .exs li { grid-template-columns: minmax(0, 1fr); } .exs .tag { grid-column: 1; grid-row: auto; } }
+</style>
+</head>
+<body>
+<header class="top tense-page c-plain">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <p class="form"><span class="abbr">será que…?</span></p>
+      <h1>Será que…?</h1>
+      <p class="tp-lead">Для любых догадок: «интересно, …», «неужели…?», «а вдруг…?»</p>
+    </div>
+  </div>
+</header>
+<div class="c-plain">
+<main class="sheet">
+
+  <section class="box">
+    <h2 class="box-title">Что это</h2>
+    <p class="formula-line pt"><b>Será que</b><span class="plus">+</span>любая фраза<span class="plus">=</span>«интересно, …?»</p>
+    <p>Буквально «будет ли так, что…»: <i>será</i> — это <i>ser</i> в <a href="../tempos/futuro-simples/">Futuro Simples</a>. Но это застывшее выражение: само по себе оно ничего не говорит о будущем, а просто превращает фразу в догадку.</p>
+    <p>Поэтому после <i>Será que</i> стоит <b>любое время</b> — то, которое нужно по смыслу. Порядок слов обычный, как в утверждении.</p>
+    <p class="aside">Звучит в Португалии постоянно — в разговоре, в переписке, в мыслях вслух.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">После Será que — любое время</h2>
+    <ul class="exs">
+      <li><span class="pt"><b>Será que</b> ele está em casa?</span><span class="ru">Интересно, он дома?</span><span class="tag"><a href="../tempos/presente/">Presente</a></span></li>
+      <li><span class="pt"><b>Será que</b> ele vem amanhã?</span><span class="ru">Интересно, он придёт завтра?</span><span class="tag"><a href="../tempos/presente/">Presente</a></span></li>
+      <li><span class="pt"><b>Será que</b> vai chover?</span><span class="ru">Интересно, пойдёт ли дождь?</span><span class="tag"><a href="../tempos/futuro-proximo/">Futuro Próximo</a></span></li>
+      <li><span class="pt"><b>Será que</b> ela já saiu?</span><span class="ru">Интересно, она уже ушла?</span><span class="tag"><a href="../tempos/pps/">PPS</a></span></li>
+      <li><span class="pt"><b>Será que</b> ele sabia?</span><span class="ru">Интересно, он знал?</span><span class="tag"><a href="../tempos/pi/">PI</a></span></li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Оттенки</h2>
+    <p>Смысл один — «не знаю, гадаю», но интонация даёт разные оттенки:</p>
+    <ul class="shades">
+      <li><span class="shade-k">Любопытство — «интересно, …»</span><span class="pt"><b>Será que</b> ainda há bilhetes?</span><span class="ru">Интересно, билеты ещё есть?</span></li>
+      <li><span class="shade-k">Сомнение — «неужели…?»</span><span class="pt"><b>Será que</b> ele se esqueceu?</span><span class="ru">Неужели он забыл?</span></li>
+      <li><span class="shade-k">Тревога — «а вдруг…?», «не случилось ли…?»</span><span class="pt"><b>Será que</b> aconteceu alguma coisa?</span><span class="ru">Не случилось ли чего?</span></li>
+      <li><span class="shade-k">Мягкая просьба — «а не могли бы вы…?»</span><span class="pt"><b>Será que</b> me podia ajudar?</span><span class="ru">А не могли бы вы мне помочь?</span></li>
+    </ul>
+    <p class="aside">Последнее — очень вежливо и очень по-португальски: просьба звучит как размышление вслух, и собеседнику легко отказать.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Коротко: Será? и Quem será?</h2>
+    <ul class="exs">
+      <li><span class="pt"><b>Será?</b></span><span class="ru">Неужели? / Правда? — реакция на новость, в которой сомневаемся.</span></li>
+      <li><span class="pt">Quem <b>será</b>?</span><span class="ru">Кто бы это мог быть? — звонят в дверь.</span></li>
+      <li><span class="pt">Onde <b>estará</b> a chave?</span><span class="ru">Где же ключ? — та же догадка, но без <i>que</i>: сам глагол в Futuro Simples.</span></li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Как ответить</h2>
+    <p class="answers pt"><span>Acho que sim.</span><span>Acho que não.</span><span>Se calhar.</span><span>Talvez.</span><span>Não sei.</span></p>
+    <p class="aside">Думаю, да · Думаю, нет · Может быть · Возможно · Не знаю. <i>Se calhar</i> — самое разговорное «может быть» в Португалии.</p>
+  </section>
+
+</main>
+</div>
+</body>
+</html>

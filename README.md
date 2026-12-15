@@ -14,6 +14,7 @@ tempos/             все времена на одной шкале и лист
 genero/             как меняется род
 participios/        причастия
 se/                 частица se
+sera-que/           Será que…?
 condicional/        Condicional (раздел «Наклонения»)
 pps/ pi/ … (в корне) переадресация со старых адресов на tempos/
 assets/style.css    все стили
