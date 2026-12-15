@@ -15,6 +15,7 @@ genero/             как меняется род
 participios/        причастия
 se/                 частица se
 sera-que/           Será que…?
+me-te-lhe/          «дательный падеж» местоимений
 condicional/        Condicional (раздел «Наклонения»)
 pps/ pi/ … (в корне) переадресация со старых адресов на tempos/
 assets/style.css    все стили

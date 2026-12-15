@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Дательный падеж» для местоимений · Caderno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Дательный падеж» для местоимений ----------
+   Тот же белый лист, что «Частица se»: фон не раскрашиваем без нужды.
+   Жирным — местоимение «кому?»; 🧲 магнит, ⚪ — место, откуда частица прыгнула. */
+.c-plain { --t: var(--ink); --t-soft: var(--band); }
+.top.c-plain { max-width: 50rem; border-bottom-color: var(--line-strong); }
+.c-plain .sheet { max-width: 50rem; grid-template-columns: minmax(0, 1fr); }
+.c-plain .box-title { color: var(--ink); }
+.c-plain b { font-weight: 700; color: var(--ink); }
+.c-plain .pt { font-weight: 400; }
+.c-plain s { text-decoration-color: #A8323F; text-decoration-thickness: 2px; }
+.aside { font-size: 0.9rem; color: var(--muted); }
+.sub { font-weight: 700; margin-top: 4px; }
+.plain-list { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+.prons { border-collapse: collapse; width: 100%; max-width: 32rem; }
+.prons th, .prons td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.prons thead th { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.prons tbody th { font-weight: 400; color: var(--muted); white-space: nowrap; }
+.prons .p { font-family: var(--f-mono); font-weight: 600; }
+.prons .ru { font-size: 0.95rem; }
+
+/* упражнение: вопрос, ответ по нажатию */
+.drill { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.drill li { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.drill details summary { cursor: pointer; color: var(--muted); font-size: 0.88rem; min-height: 32px; display: flex; align-items: center; }
+.drill details[open] summary { margin-bottom: 2px; }
+.drill .ans { display: grid; gap: 2px; }
+
+/* фраза с прыжком частицы: стрелка рисуется скриптом от ⚪ к новому месту */
+.mv { position: relative; padding-top: 26px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.32em; font-size: 1.12rem; }
+.mv:not([data-mv]) { padding-top: 0; }
+.mv .w.to { font-weight: 700; padding: 0 3px; border-radius: 4px; background: var(--band); }
+.mv .ghost { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; border: 1.5px dashed var(--muted); align-self: center; }
+.mv svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mv svg path { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.steps li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); column-gap: 8px; }
+.steps .n { font-family: var(--f-mono); color: var(--muted); padding-top: 0.15em; }
+.steps .body { display: grid; gap: 2px; }
+.steps li.has-mv .n { padding-top: calc(26px + 0.15em); }
+.rule-s { display: grid; gap: 6px; padding-left: 14px; border-left: 3px solid var(--line-strong); }
+</style>
+</head>
+<body>
+<header class="top tense-page c-plain">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <p class="form"><span class="abbr">me · te · lhe · nos · lhes</span></p>
+      <h1>«Дательный падеж» для местоимений</h1>
+      <p class="tp-lead">«Мне, тебе, ему…»: как сказать «он делает это мне» и куда поставить местоимение</p>
+    </div>
+  </div>
+</header>
+<div class="c-plain">
+<main class="sheet">
+
+  <section class="box">
+    <h2 class="box-title">Зачем это</h2>
+    <p>«Дательный падеж» — или местоимение в «безударной объектной форме» <i>(pronomes pessoais oblíquos átonos)</i>.</p>
+    <p>Зачем это — чтобы речь была более гладкой и не говорить «он делает что-то для меня», а сказать более естественно — «он делает это мне».</p>
+    <p>Нам нужно знать две вещи:</p>
+    <ul class="plain-list">
+      <li>как звучат местоимения в дательном падеже;</li>
+      <li>как присобачить эти местоимения к глаголу (спойлер — похоже на <a href="../se/">reflexos</a>).</li>
+    </ul>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Местоимения «кому?»</h2>
+    <table class="prons">
+      <thead><tr><th>Местоимение</th><th>В дательном падеже</th><th>Рус</th></tr></thead>
+      <tbody>
+        <tr><th>eu</th><td class="p">me</td><td class="ru">мне</td></tr>
+        <tr><th>tu</th><td class="p">te</td><td class="ru">тебе</td></tr>
+        <tr><th>ele, ela, você</th><td class="p">lhe</td><td class="ru">ему, ей, вам (одному)</td></tr>
+        <tr><th>nós</th><td class="p">nos</td><td class="ru">нам</td></tr>
+        <tr><th>eles, elas, vocês</th><td class="p">lhes</td><td class="ru">им, вам (многим)</td></tr>
+      </tbody>
+    </table>
+    <p class="aside"><i>nós → nos</i>: да, без ударения.</p>
+    <p class="aside"><b>Проверка:</b> <i>lhe / lhes</i> — только на вопрос <b>«кому?»</b>. На «кого? что?» («видел <b>его</b>») — другие местоимения, <i>o / a / os / as</i>: <i>Vi-<b>o</b></i>, а не <s>Vi-lhe</s>. Это отдельная тема.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Пример-упражнение</h2>
+    <p>Ответить на вопрос в <b>прошедшем</b> времени, используя местоимение:</p>
+    <ul class="drill">
+      <li><span class="pt">O professor respondeu aos alunos?</span><span class="ru">Преподаватель ответил ученикам?</span>
+        <details><summary>Показать ответ</summary><div class="ans"><span class="pt">Respondeu-<b>lhes</b>.</span><span class="ru">Ответил им.</span></div></details></li>
+      <li><span class="pt">Telefonaste à Maria?</span><span class="ru">Ты позвонил Марии?</span>
+        <details><summary>Показать ответ</summary><div class="ans"><span class="pt">Telefonei-<b>lhe</b>.</span><span class="ru">Я позвонил ей.</span></div></details></li>
+      <li><span class="pt">Ele agradeceu à mãe?</span><span class="ru">Он поблагодарил маму?</span>
+        <details><summary>Показать ответ</summary><div class="ans"><span class="pt">Agradeceu-<b>lhe</b>.</span><span class="ru">Поблагодарил её.</span></div></details></li>
+      <li><span class="pt">Vocês leram a história aos vossos filhos?</span><span class="ru">Вы прочитали историю вашим детям?</span>
+        <details><summary>Показать ответ</summary><div class="ans"><span class="pt">Lemos-<b>lhes</b> a história.</span><span class="ru">Мы прочитали им историю.</span></div></details></li>
+      <li><span class="pt">Vocês pediram um bolo ao empregado?</span><span class="ru">Вы попросили торт у официанта?</span>
+        <details><summary>Показать ответ</summary><div class="ans"><span class="pt">Pedimos-<b>lhe</b> um bolo.</span><span class="ru">Мы попросили у него торт.</span></div></details></li>
+    </ul>
+    <div class="rule-s">
+      <p><b>NB: когда пропадает <i>s</i> у формы на <i>-mos</i></b></p>
+      <p>Только перед <i>-nos</i>, чтобы не шамкать: <i>preparamos + nos → preparamo-<b>nos</b></i>.</p>
+      <p>Перед <i>lhe / lhes</i> — <b>не пропадает</b>: <i>pedimo<b>s</b>-lhe, lemo<b>s</b>-lhes</i>.</p>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Как прикрепить к глаголу</h2>
+    <p>Если простое утверждение — просто ставим местоимение через дефис, как reflexos.</p>
+    <p>Если есть магнит (отрицание, вопросительное слово или иной) — частица прыгает перед глаголом. Магниты те же, что у <a href="../se/">частицы se</a>.</p>
+
+    <p class="sub">Пример использования местоимения в дательном падеже</p>
+    <ol class="steps">
+      <li><span class="n">0.</span><span class="body"><span class="pt">Eles preparam o jantar <b>para nós</b>.</span><span class="ru">Они готовят ужин для нас.</span></span></li>
+      <li><span class="n">1.</span><span class="body"><span class="pt">Eles preparam-<b>nos</b> o jantar.</span><span class="ru">Они готовят нам ужин.</span></span></li>
+      <li class="has-mv"><span class="n">2.</span><span class="body">
+        <span class="mv pt" data-mv><span class="w">Eles</span><span class="w">🧲 não</span><span class="w to">nos</span><span class="w">preparam</span><span class="ghost" aria-hidden="true"></span><span class="w">o jantar.</span></span>
+        <span class="ru">Отрицание — магнит.</span></span></li>
+      <li><span class="n">3.</span><span class="body"><span class="pt">Eles preparam-<b>nos</b> o jantar?</span><span class="ru">Простой вопрос. NB: знак вопроса не перетягивает частицу.</span></span></li>
+      <li class="has-mv"><span class="n">4.</span><span class="body">
+        <span class="mv pt" data-mv><span class="w">🧲 Quando</span><span class="w to">nos</span><span class="w">preparam</span><span class="ghost" aria-hidden="true"></span><span class="w">eles o jantar?</span></span>
+        <span class="ru">Вопрос с вопросительным словом — перетягивает частицу.</span></span></li>
+    </ol>
+    <p class="aside">Вариант 0 тоже правильный — просто длиннее. С местоимением звучит естественнее.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Рецепт этой магии</h2>
+    <p>Похоже на аналогичную магию с reflexos-глаголами:</p>
+    <ul class="plain-list">
+      <li>«Мы» меняется на «нам»: <i>nós → nos</i> (да, без ударения).</li>
+      <li>Частица <i>nos</i> прыгает к глаголу и ставится через дефис.</li>
+      <li>Предлог «для» <s>para</s> уходит: ему нет места в новом предложении — там «для нас» превратилось просто в «нам».</li>
+      <li>Нюансы 1:1 как с reflexos:
+        <ul class="plain-list">
+          <li>если в предложении есть отрицание, вопросительное слово или ещё какое-нибудь слово-магнит, то частица <i>nos</i> прыгает перед глаголом;</li>
+          <li>NB: просто знак вопроса ничего не перетягивает. Должно быть именно вопросительное слово.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+</main>
+</div>
+<script>
+// стрелка-прыжок: от ⚪ (где частица стояла) к её новому месту перед глаголом
+{
+  const NS = 'http://www.w3.org/2000/svg';
+  const draw = p => {
+    const g = p.querySelector('.ghost'), t = p.querySelector('.to');
+    if (!g || !t) return;
+    let svg = p.querySelector('svg');
+    if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('aria-hidden', 'true'); p.appendChild(svg); }
+    const r = p.getBoundingClientRect(), a = g.getBoundingClientRect(), b = t.getBoundingClientRect();
+    const x1 = a.left + a.width / 2 - r.left, y1 = a.top - r.top - 2;
+    const x2 = b.left + b.width / 2 - r.left, y2 = b.top - r.top - 1;
+    const top = Math.max(2, Math.min(y1, y2) - 20);
+    svg.innerHTML = '<path d="M' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + top + ', ' + x2 + ' ' + top + ', ' + x2 + ' ' + y2 + '"/>' +
+      '<path d="M' + (x2 - 5) + ' ' + (y2 - 7) + ' L ' + x2 + ' ' + y2 + ' L ' + (x2 + 5) + ' ' + (y2 - 7) + '"/>';
+  };
+  const all = () => document.querySelectorAll('[data-mv]').forEach(draw);
+  const ro = new ResizeObserver(all);
+  document.querySelectorAll('[data-mv]').forEach(p => ro.observe(p));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  all();
+}
+</script>
+</body>
+</html>
