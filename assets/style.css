@@ -314,3 +314,4 @@ a.names-open { display: inline-flex; align-items: center; }
 .alias { display: block; margin-top: 4px; font-family: var(--f-body); font-size: 0.8rem; font-weight: 400; font-style: italic; color: var(--muted); line-height: 1.35; }
 .tense-page .alias { font-size: 0.92rem; margin-top: 2px; }
 .trap-pair .ok b { color: #2A7A2E; }
+.names-note { font-size: 0.88rem; color: var(--muted); }
