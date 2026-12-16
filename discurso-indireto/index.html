@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Прямая и непрямая речь · Caderno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500..700;1,7..72,400..500&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---------- страница «Прямая и непрямая речь» ----------
+   Белый лист, как «Частица se» и «Мне, тебе, ему». Цвет — только в схеме сдвига:
+   там это цвета самих времён, как на шкале. Каждый кубик схемы ведёт на лист своего времени. */
+.c-plain { --t: var(--ink); --t-soft: var(--band); }
+.top.c-plain { max-width: 52rem; border-bottom-color: var(--line-strong); }
+.c-plain .sheet { max-width: 52rem; grid-template-columns: minmax(0, 1fr); }
+.c-plain .box-title { color: var(--ink); }
+.c-plain b { font-weight: 700; color: var(--ink); }
+.c-plain .pt { font-weight: 400; }
+.aside { font-size: 0.9rem; color: var(--muted); }
+.plain-list { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.pair { display: grid; gap: 2px; padding-left: 14px; border-left: 3px solid var(--line-strong); }
+.pair .from { color: var(--muted); }
+.pairs { display: grid; gap: 12px; }
+.nerd { border-top: 1px dashed var(--line-strong); padding-top: 6px; }
+.nerd summary { cursor: pointer; color: var(--muted); min-height: 36px; display: flex; align-items: center; }
+.nerd-body { display: grid; gap: 4px; padding-top: 4px; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rules li { display: grid; gap: 2px; }
+.rules .k { font-weight: 700; }
+
+/* схема сдвига: три дорожки; сверху — прямая речь, снизу — пересказ (рамка «отсчёт от точки в прошлом») */
+.shift { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+.shift .lane-top { display: grid; gap: 6px; align-content: end; }
+.shift .lane-arrow { text-align: center; font-size: 1.3rem; line-height: 1; padding: 8px 0; }
+.shift .lane-arrow.a1 { color: #2E3A9C; } .shift .lane-arrow.a2 { color: #2A7A2E; } .shift .lane-arrow.a3 { color: #7A4A1E; }
+.shift .past { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; padding: 28px 8px 8px; margin: 0; border: 2px dashed var(--line-strong); border-radius: 14px; position: relative; }
+.shift .past-k { position: absolute; top: 6px; left: 12px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.shift .kind { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+.chip { display: grid; gap: 1px; padding: 7px 10px; border: 1px solid var(--line); border-top: 3px solid var(--t); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.chip:hover { border-color: var(--t); }
+.chip:focus-visible { outline: 2px solid var(--t); outline-offset: 2px; }
+.chip .n { font-size: 0.78rem; font-weight: 700; color: var(--t); }
+.chip .f { font-family: var(--f-display); font-style: italic; font-size: 0.98rem; }
+.chip .f + .f { font-size: 0.88rem; }
+.chip.target { background: var(--t-soft); }
+.chip { grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; }
+.chip .n { grid-column: 1; grid-row: 1; align-self: center; }
+.chip .pic { grid-column: 2; grid-row: 1; align-self: center; width: 92px; }
+.chip .pic svg { display: block; width: 100%; height: auto; }
+.chip .pic text { display: none; }
+.chip .pic svg * { vector-effect: non-scaling-stroke; }
+.chip .pic .axis { stroke-width: 1.2; }
+.chip .pic .mark { stroke-width: 2.5; }
+.chip .f { grid-column: 1 / -1; }
+@media (max-width: 560px) {
+  .chip .pic { grid-column: 1 / -1; grid-row: auto; width: 72px; margin: 2px 0; }
+  .chip .n { grid-column: 1 / -1; }
+  .shift, .shift .past { column-gap: 6px; }
+  .chip { padding: 6px 7px; }
+  .chip .f { font-size: 0.88rem; }
+  .chip .f + .f { font-size: 0.8rem; }
+}
+
+.keep { margin-top: 10px; }
+.marks { border-collapse: collapse; width: 100%; max-width: 30rem; }
+.marks th, .marks td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.marks thead th { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.marks td { font-family: var(--f-display); font-style: italic; }
+</style>
+</head>
+<body>
+<header class="top tense-page c-plain">
+  <a class="back" href="../">← Главная</a>
+  <div class="tp-row">
+    <div>
+      <p class="form"><span class="abbr">ele disse que…</span></p>
+      <h1>Прямая и непрямая речь</h1>
+      <p class="tp-lead">Как пересказать чужие слова: что сдвигается и куда</p>
+    </div>
+  </div>
+</header>
+<div class="c-plain">
+<main class="sheet">
+
+  <section class="box">
+    <h2 class="box-title">Как это выглядит</h2>
+    <div class="pairs">
+      <div class="pair"><p class="pt from">José: «<b>Trabalho</b> em Lisboa.»</p><p class="pt">Ele disse que <b>trabalhava</b> em Lisboa.</p></div>
+      <div class="pair"><p class="pt from">José: «<b>Comprei</b> um carro.»</p><p class="pt">Ele disse que <b>tinha comprado</b> um carro.</p></div>
+    </div>
+    <p><b>Элементы магии</b> превращения прямой речи в непрямую:</p>
+    <ul class="plain-list">
+      <li><b>Сдвиг времени</b> — самое сложное: если вам говорят Presente do Indicativo, то, пересказывая это непрямой речью, ставите Pretérito Imperfeito и т. п. Есть <a href="#shift">целая таблица</a>.</li>
+      <li><b>Слова-связки:</b> <i>que, se</i> или исходные вопросительные слова, типа <i>onde, quando, quem, como, porque, o que</i>.</li>
+      <li><b>Слова-маркеры места и времени:</b> <i>agora → naquele momento / então, hoje → naquele dia</i> и т. п.</li>
+      <li><b>Сдвиг личного местоимения:</b> <i>Eu dou-<b>te</b> o <b>meu</b> livro → O João disse à Maria que <b>lhe</b> dava o <b>seu</b> livro.</i></li>
+    </ul>
+    <p>В целом всё просто по отдельности, но сложно в связке.</p>
+    <details class="nerd">
+      <summary>Примечание ботаника</summary>
+      <div class="nerd-body">
+      <p><b>Всё это — только если глагол пересказа в прошедшем</b> (<i>disse, perguntou, contou</i>). Глагол пересказа — это не слова человека, а наше «он сказал / он говорит».</p>
+      <p class="aside"><i>Ele <b>disse</b>: «Trabalharei.»</i> → <i>Ele disse que <b>trabalharia</b>.</i> — сдвигаем.</p>
+      <p class="aside"><i>Ele <b>diz</b>: «Trabalharei.»</i> → <i>Ele diz que <b>trabalhará</b>.</i> — ничего не сдвигается, даже Futuro Simples.</p>
+    </div>
+    </details>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Сдвиг времени</h2>
+    <p>В непрямой речи мы всегда должны обратить историю во «взгляд из какой-то точки в прошлом».</p>
+    <ul class="rules">
+      <li><span class="k">Говорят о событии в прошлом</span><span>— пересказываем его «ещё более в прошлом»: PPS и PPC → <a href="../tempos/mqpc/">MQPC</a>.</span></li>
+      <li><span class="k">Говорят о событии в настоящем</span><span>— переносим в <a href="../tempos/pi/">PI</a>: в той точке прошлого, когда это говорили, событие шло.</span></li>
+      <li><span class="k">Futuro Próximo</span><span>(разговор о ближайшем будущем, планах) — тоже PI: <i>vou</i> → <i>ia</i>. Говорящий жил в этом состоянии, строил планы, а мы пересказываем из «потом».</span></li>
+      <li><span class="k">Futuro Simples</span><span>(точка в будущем, без связи с настоящим) — <a href="../condicional/">Condicional</a>: будущее, увиденное из прошлого. По-русски тут без «бы»: <i>disse que trabalharia</i> — «сказал, что будет работать».</span></li>
+    </ul>
+
+    <div class="shift" id="shift" role="group" aria-label="Схема сдвига времён">
+      <div class="lane-top">
+        <a class="chip c-pps" href="../tempos/pps/"><span class="n">PPS</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46">
+<line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path>
+<line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path>
+<circle class="dot" cx="56" cy="46" r="5.5"></circle>
+<text class="act" text-anchor="middle" x="56" y="34">ação</text>
+<text class="lbl" text-anchor="middle" x="40" y="66">passado</text>
+<text class="lbl" text-anchor="middle" x="120" y="66">presente</text>
+<text class="lbl" text-anchor="middle" x="200" y="66">futuro</text>
+</svg></span><span class="f">trabalhei</span></a>
+        <a class="chip c-ppc" href="../tempos/ppc/"><span class="n">PPC</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46"><line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path><circle class="dot" cx="60" cy="46" r="4"></circle><circle class="dot" cx="76" cy="46" r="4"></circle><circle class="dot" cx="89" cy="46" r="4"></circle><circle class="dot" cx="99" cy="46" r="4"></circle><circle class="dot" cx="107" cy="46" r="4"></circle><circle class="dot" cx="115" cy="46" r="4"></circle><line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path><text class="act" text-anchor="middle" x="84" y="34">ação</text><text class="lbl" text-anchor="middle" x="40" y="66">passado</text><text class="lbl" text-anchor="middle" x="120" y="66">presente</text><text class="lbl" text-anchor="middle" x="200" y="66">futuro</text></svg></span><span class="f">tenho trabalhado</span></a>
+      </div>
+      <div class="lane-top">
+        <a class="chip c-pres" href="../tempos/presente/"><span class="n">Presente</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46"><line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path><path class="mark ghost" d="M16 46 q10 -12 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" style="stroke-width:3"></path><path class="mark" d="M96 46 q10 -12 20 0 t20 0" style="stroke-width:3"></path><line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path><text class="act" text-anchor="middle" x="56" y="30">ação</text><text class="act ghost" text-anchor="middle" x="184" y="30">ação</text><text class="lbl" text-anchor="middle" x="40" y="66">passado</text><text class="lbl" text-anchor="middle" x="120" y="66">presente</text><text class="lbl" text-anchor="middle" x="200" y="66">futuro</text></svg></span><span class="f">trabalho</span></a>
+        <a class="chip c-cont" href="../tempos/continuo/"><span class="n">Contínuo</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46"><line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path><line class="mark" x1="90" x2="150" y1="46" y2="46"></line><line class="mark tick" x1="90" x2="90" y1="36" y2="56"></line><line class="mark tick" x1="150" x2="150" y1="36" y2="56"></line><line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path><text class="act" text-anchor="end" x="113" y="29">ação</text><text class="lbl" text-anchor="middle" x="40" y="66">passado</text><text class="lbl" text-anchor="middle" x="120" y="66">presente</text><text class="lbl" text-anchor="middle" x="200" y="66">futuro</text></svg></span><span class="f">estou a trabalhar</span></a>
+        <a class="chip c-fut" href="../tempos/futuro-proximo/"><span class="n">Futuro Próximo</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46">
+<line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path>
+<line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path>
+<line class="mark dash" x1="126" x2="160" y1="46" y2="46"></line>
+<path class="mark arrow" d="M155 41 L162 46 L155 51"></path>
+<circle class="dot" cx="172" cy="46" r="5.5"></circle>
+<text class="act" text-anchor="middle" x="172" y="34">ação</text>
+<text class="lbl" text-anchor="middle" x="40" y="66">passado</text>
+<text class="lbl" text-anchor="middle" x="120" y="66">presente</text>
+<text class="lbl" text-anchor="middle" x="200" y="66">futuro</text>
+</svg></span><span class="f">vou trabalhar</span></a>
+      </div>
+      <div class="lane-top">
+        <a class="chip c-fs" href="../tempos/futuro-simples/"><span class="n">Futuro Simples</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46">
+<line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path>
+<line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path>
+<circle class="dot" cx="190" cy="46" r="5.5"></circle>
+<text class="act" text-anchor="middle" x="190" y="34">ação</text>
+<text class="lbl" text-anchor="middle" x="40" y="66">passado</text>
+<text class="lbl" text-anchor="middle" x="120" y="66">presente</text>
+<text class="lbl" text-anchor="middle" x="200" y="66">futuro</text>
+</svg></span><span class="f">trabalharei</span></a>
+      </div>
+      <div class="lane-arrow a1" aria-hidden="true">↓</div>
+      <div class="lane-arrow a2" aria-hidden="true">↓</div>
+      <div class="lane-arrow a3" aria-hidden="true">↓</div>
+      <div class="past">
+        <span class="past-k">Ele disse que… — отсчёт от точки в прошлом</span>
+        <div><a class="chip target c-mqp" href="../tempos/mqpc/"><span class="n">MQPC</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46">
+<line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path>
+<line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path>
+<path class="back-arc" d="M84 39 C 76 22, 50 22, 42 37"></path><path class="back-arc" d="M37 32 L42 38 L48 34"></path>
+<circle class="ghost-dot" cx="86" cy="46" r="5"></circle>
+<circle class="dot" cx="36" cy="46" r="5.5"></circle>
+<text class="act" text-anchor="middle" x="30" y="22">ação</text>
+<text class="lbl" text-anchor="middle" x="40" y="66">passado</text>
+<text class="lbl" text-anchor="middle" x="120" y="66">presente</text>
+<text class="lbl" text-anchor="middle" x="200" y="66">futuro</text>
+</svg></span><span class="f">tinha trabalhado</span></a><p class="kind">время</p></div>
+        <div><a class="chip target c-pi" href="../tempos/pi/"><span class="n">PI</span><span class="pic"><svg aria-hidden="true" class="timeline" viewBox="0 12 240 46">
+<line class="axis" x1="8" x2="228" y1="46" y2="46"></line><path class="axis" d="M222 41 L230 46 L222 51"></path>
+<line class="pole" x1="120" x2="120" y1="20" y2="46"></line><path class="flag" d="M120 20 h14 v9 h-14z"></path>
+<line class="mark" x1="22" x2="96" y1="46" y2="46"></line>
+<text class="act" text-anchor="middle" x="59" y="34">ação</text>
+<text class="lbl" text-anchor="middle" x="40" y="66">passado</text>
+<text class="lbl" text-anchor="middle" x="120" y="66">presente</text>
+<text class="lbl" text-anchor="middle" x="200" y="66">futuro</text>
+</svg></span><span class="f">trabalhava</span><span class="f">estava a trabalhar</span><span class="f">ia trabalhar</span></a><p class="kind">время</p></div>
+        <div><a class="chip target c-fs" href="../condicional/"><span class="n">Condicional</span><span class="f">trabalharia</span></a><p class="kind">наклонение</p></div>
+      </div>
+    </div>
+    <p class="keep"><i>Времена, которых нет в верхнем ряду, не меняются: PI и MQPC и так уже «в прошлом». «Eu morava em Lisboa» → disse que morava em Lisboa.</i></p>
+    <p class="aside">Нажмите на время, чтобы открыть его конспект. В PI сдвигается только вспомогательный глагол: <i>estou</i> → <i>estava</i> a trabalhar, <i>vou</i> → <i>ia</i> trabalhar.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Слова-маркеры места и времени</h2>
+    <table class="marks">
+      <thead><tr><th>Было</th><th>Стало</th></tr></thead>
+      <tbody>
+        <tr><td>agora</td><td>naquele momento / então</td></tr>
+        <tr><td>hoje</td><td>naquele dia</td></tr>
+        <tr><td>ontem</td><td>no dia anterior</td></tr>
+        <tr><td>amanhã</td><td>no dia seguinte</td></tr>
+        <tr><td>aqui</td><td>ali / lá</td></tr>
+        <tr><td>este / esta</td><td>aquele / aquela</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Сдвиг личного местоимения</h2>
+    <ul class="plain-list">
+      <li><i>eu → ele / ela</i></li>
+      <li><i>me</i> (мне) → <i>lhe</i> (ему / ей); <i>me</i> (меня) → <i>o / a</i> (его / её)</li>
+      <li><i>meu / minha / meus / minhas → seu / sua / seus / suas</i> (чаще: <i>dele / dela</i>)</li>
+      <li>и т. п.</li>
+    </ul>
+    <p class="aside">Про <i>lhe</i> и «кому?» — на странице <a href="../me-te-lhe/">«Мне, тебе, ему»</a>.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Глаголы пересказа</h2>
+    <p class="pt"><i>dizer</i> — сказать · <i>perguntar</i> — спросить · <i>responder</i> — ответить · <i>explicar</i> — объяснить · <i>contar</i> — рассказать · <i>pedir</i> — попросить</p>
+    <p>Кому сказали — через местоимение «кому?», прямо к глаголу:</p>
+    <div class="pair"><p class="pt">O João <b>disse-me</b> que estava cansado.</p><p class="ru">Жуан сказал мне, что устал.</p></div>
+    <div class="pair"><p class="pt">A Ana <b>perguntou-lhe</b> se queria café.</p><p class="ru">Ана спросила его, хочет ли он кофе.</p></div>
+    <p class="aside">Про <i>me, te, lhe…</i> и куда их ставить — на странице <a href="../me-te-lhe/">«Мне, тебе, ему»</a>.</p>
+  </section>
+
+  <section class="box">
+    <h2 class="box-title">Слова-связки</h2>
+    <ul class="rules">
+      <li><span class="k">Утверждение → «…que»</span><span>(…сказал, что…)</span>
+        <div class="pair"><p class="pt from">O Pedro disse: «Não tenho tempo hoje.»</p><p class="pt">O Pedro disse <b>que</b> não tinha tempo naquele dia.</p></div></li>
+      <li><span class="k">Вопрос «да / нет» → нас выручит частица <a href="../se/">se</a></span><span>(«ли»)</span>
+        <div class="pair"><p class="pt from">Ela perguntou: «Vens à festa?»</p><p class="pt">Ela perguntou <b>se</b> eu ia à festa.</p><p class="ru">Она спросила, пойду ли я на вечеринку.</p></div>
+        <p class="aside"><i>vens</i> (от <i>vir</i> — приходить) стало <i>ia</i> (от <i>ir</i> — идти): пересказываем уже не «там», куда звали.</p>
+        <div class="pair"><p class="pt from">Ele perguntou: «<a href="../sera-que/">Será que</a> vai chover?»</p><p class="pt">Ele perguntou <b>se</b> ia chover.</p><p class="ru"><i>Será que</i> убрали, заменили на <i>se</i>.</p></div></li>
+      <li><span class="k">Вопрос с вопросительным словом → слово остаётся</span>
+        <div class="pair"><p class="pt from">Ela perguntou: «Onde moras?»</p><p class="pt">Ela perguntou <b>onde</b> eu morava.</p><p class="ru">Она спросила, где я живу.</p></div></li>
+    </ul>
+    <p class="aside">Более сложные случаи пока не разбираем.</p>
+  </section>
+
+</main>
+</div>
+</body>
+</html>
